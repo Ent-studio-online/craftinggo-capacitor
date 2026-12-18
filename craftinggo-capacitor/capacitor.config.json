@@ -1,0 +1,11 @@
+{
+  "appId": "com.entstudio.craftinggo",
+  "appName": "Crafting-GO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

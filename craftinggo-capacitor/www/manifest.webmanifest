@@ -1,0 +1,33 @@
+{
+  "name": "Crafting-GO",
+  "short_name": "Crafting-GO",
+  "description": "Blok tarz\u0131 birinci \u015fah\u0131s ni\u015fanc\u0131 oyunu",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#121c46",
+  "theme_color": "#121c46",
+  "lang": "tr",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

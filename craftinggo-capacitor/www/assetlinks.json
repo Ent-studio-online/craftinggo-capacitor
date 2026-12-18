@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.entstudio.craftinggo",
+        "sha256_cert_fingerprints": ["A1:23:77:B4:98:7D:1C:7B:32:12:A6:D9:83:89:91:65:2D:EC:8F:79:9C:2F:F4:47:66:26:84:2E:E0:33:D1:91"]
+      }
+    }]
