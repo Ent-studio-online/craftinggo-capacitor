@@ -1,52 +1,37 @@
-
 name: Crafting-GO APK Build
 
 on:
   push:
-      branches:
-            - main
-                  - master
-                    workflow_dispatch:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 
-                    jobs:
-                      build:
-                          runs-on: ubuntu-latest
-
-                              steps:
-                                    - name: Checkout project
-                                            uses: actions/checkout@v4
-
-                                                  - name: Set up JDK 17
-                                                          uses: actions/setup-java@v4
-                                                                  with:
-                                                                            distribution: temurin
-                                                                                      java-version: '17'
-
-                                                                                            - name: Set up Node.js
-                                                                                                    uses: actions/setup-node@v4
-                                                                                                            with:
-                                                                                                                      node-version: '22'
-
-                                                                                                                            - name: Set up Android SDK
-                                                                                                                                    uses: android-actions/setup-android@v3
-
-                                                                                                                                          - name: Install dependencies
-                                                                                                                                                  working-directory: craftinggo-capacitor
-                                                                                                                                                          run: npm ci
-
-                                                                                                                                                                - name: Sync Capacitor
-                                                                                                                                                                        working-directory: craftinggo-capacitor
-                                                                                                                                                                                run: npx cap sync android
-
-                                                                                                                                                                                      - name: Build APK
-                                                                                                                                                                                              working-directory: craftinggo-capacitor/android
-                                                                                                                                                                                                      run: |
-                                                                                                                                                                                                                chmod +x gradlew
-                                                                                                                                                                                                                          ./gradlew assembleDebug
-
-                                                                                                                                                                                                                                - name: Upload APK
-                                                                                                                                                                                                                                        uses: actions/upload-artifact@v4
-                                                                                                                                                                                                                                                with:
-                                                                                                                                                                                                                                                          name: craftinggo-debug-apk
-                                                                                                                                                                                                                                                                    path: craftinggo-capacitor/android/app/build/outputs/apk/debug/app-debug.apk
-                                                                                                                                                                                                                                                                    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies
+        working-directory: craftinggo-capacitor
+        run: npm ci
+      - name: Sync Capacitor
+        working-directory: craftinggo-capacitor
+        run: npx cap sync android
+      - name: Build APK
+        working-directory: craftinggo-capacitor/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: craftinggo-debug-apk
+          path: craftinggo-capacitor/android/app/build/outputs/apk/debug/app-debug.apk
