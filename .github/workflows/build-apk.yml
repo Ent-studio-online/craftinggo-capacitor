@@ -19,7 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: android-actions/setup-android@v3
       - name: Install dependencies
         working-directory: craftinggo-capacitor
         run: npm ci
