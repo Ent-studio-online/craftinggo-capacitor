@@ -4104,8 +4104,12 @@ auraC.material.opacity=.28*f;auraC.scale.set(p,1,p);auraC.position.set(P.x,vy+1.
 auraR.material.opacity=(1-fr)*.7*f;auraR.scale.setScalar(1+fr*.9);auraR.position.set(P.x,vy+.12,P.z);const f2=(fr+.5)%1;auraR2.visible=true;auraR2.material.color.setHex(col);auraR2.material.opacity=(1-f2)*.7*f;auraR2.scale.setScalar(1+f2*1.6);auraR2.position.set(P.x,vy+.12,P.z)}else{auraC.visible=auraR.visible=auraR2.visible=false}
 if(P.aim&&!(P.dead>0)){held.visible=true;held.position.set(P.x+Math.sin(yaw)*.9,P.y-(P.so||0)+1.5,P.z+Math.cos(yaw)*.9)}else held.visible=false}
 function ui(){$('sc').textContent='Mavi '+sco[0]+' – '+sco[1]+' Kırmızı'}
-function end(){over=true;SFX.end(sco[0],sco[1]);$('ovt').textContent=sco[0]>sco[1]?'Mavi kazandı!':sco[1]>sco[0]?'Kırmızı kazandı!':'Berabere';$('ov').style.display='flex'}
-$('again').onclick=reset;$('exit2').onclick=()=>{if(window.parent!==window)parent.postMessage('pk-close','*');else location.href='index.html'};
+function end(){over=true;SFX.end(sco[0],sco[1]);$('ovt').textContent=sco[0]>sco[1]?'Mavi kazandı!':sco[1]>sco[0]?'Kırmızı kazandı!':'Berabere';$('ov').style.display='flex';try{parent!==window&&parent.ADS&&parent.ADS.matchDone()}catch(e){}if(kAdPending()){lockAgain(true);kAdWait(function(){lockAgain(false)})}}
+var againQ=false;
+function kAdPending(){try{return !!(parent!==window&&parent.ADS&&parent.ADS.isPending&&parent.ADS.isPending())}catch(e){return false}}
+function kAdWait(fn){try{if(parent!==window&&parent.ADS&&parent.ADS.waitForAd){parent.ADS.waitForAd(fn);return}}catch(e){}fn()}
+function lockAgain(on){var b=$('again');if(!b)return;if(on){if(!b.dataset.t)b.dataset.t=b.textContent;b.textContent='REKLAM...';b.disabled=true}else{if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=false}}
+$('again').onclick=function(){if(againQ)return;againQ=true;kAdWait(function(){againQ=false;reset()})};$('exit2').onclick=()=>{if(window.parent!==window)parent.postMessage('pk-close','*');else location.href='index.html'};
 let lrt=performance.now(),camS=1;
 function solid(x,y,z){const i=Math.floor((x-HX0)/HR),j=Math.floor((z-HZ0)/HR);if(i<0||j<0||i>=HW||j>=HH||Math.abs(x)>32||Math.abs(z)>40)return true;const c=j*HW+i;for(let k=HO[c],n=HO[c+1];k<n;k++)if(y>HB[k]*.05-.15&&y<HT[k]*.05+.15)return true;return false}
 // Kamera kurda sabit: kurt ekranda hep ayni yerde, kamera onunla birlikte yukari/asagi doner

@@ -109,7 +109,7 @@ canvas{display:block;position:fixed;inset:0}
 </div>
 <div id="jb"><div id="jk"></div></div>
 <div id="tc"><div class="b" id="bf" data-a="f">ATEŞ</div><div class="b" id="bj" data-a="j">ZIPLA</div><div class="b" id="bs" data-a="s">NİŞAN</div><div class="b" id="bw" data-a="w">SİLAH</div><div class="b" id="br" data-a="r">ŞARJ</div></div>
-<div id="skp"><div id="ra"></div><div id="rk"></div><div id="bal"></div><button id="buy"></button><button class="qb on" id="skx">TAMAM</button></div>
+<div id="skp"><div id="ra"></div><div id="rk"></div><div id="bal"></div><button id="buy"></button><button id="adb">REKLAM İZLE +300</button><button class="qb on" id="skx">TAMAM</button></div>
 <div id="ed"><span>Tuşu sürükle · boyut:</span><input type="range" id="esz" min="40" max="150" value="80"><span>Hassasiyet:</span><input type="range" id="esn" min="5" max="25" value="10"><button id="eres">Sıfırla</button><button id="edone">Bitti</button></div>
 <div id="ov"><div id="mm">
 <div id="lg"><span class="l1">CRAFTING</span><span class="l2">GO</span><span class="l3"><b id="mdt"></b><span id="mdd"></span><span id="help"></span></span></div>
@@ -346,7 +346,7 @@ function playHS(){if(!actx)return false;if(hsBuf){const s=actx.createBufferSourc
 function sayHS(){const t=performance.now();if(t-lastHS<600)return;lastHS=t;playHS()}
 function dmg(e,a,by,hd,ic){if(e.dead||over||e.inv>0)return;e.hp-=a;if(hd&&by===P&&e!==P)sayHS();if(e.m)burst(e.x,e.y+(hd?1.8:1.2),e.z,hd?14:8);if(e===P){flash=.6;vib(25);P.lh=0;tn(130,60,.15,'sawtooth',.22)}if(e.hp<=0){e.dead=true;e.rt=2.5;e.dtm=0;if(e.m){e.dsd=Math.random()<.5?-1:1;e.dmelt=0}if(e===P)P.dtm=0;by.k++;e.sr=0;by.sr=(by.sr||0)+1;S[by.team]++;if(by===P){kmsg(e.name,hd);xp+=hd?8:5;tn(880,1320,.18,'triangle',.3);if(hd)setTimeout(()=>tn(1760,2200,.15,'triangle',.25),90)}feed(by,e,hd,ic);tiles();if(e===P){scoped=false;$('msg').style.display='block';$('msg').textContent=I18N.name(by.name)+(I18N.lang==='en'?' shot you':' seni vurdu')}if(S[by.team]>=50)end()}}
 function tiles(){for(const t of[0,1]){const h=ents.filter(e=>e.team===t).map(e=>`<div class="tile t${t}${e===P?' me':''}${e.dead?' dead':''}">${e.k}</div>`).join('');$(t?'tr':'tb').innerHTML=h}$('s0').textContent=S[0];$('s1').textContent=S[1]}
-function end(){over=true;playing=false;scoped=false;fireDown=false;$('tc').style.display='none';$('jb').style.display='none';const w=S[0]>S[1]?'KAZANDIN! 🏆':S[0]<S[1]?'KAYBETTİN':'BERABERE';$('ov').style.display='flex';$('ov').innerHTML=`<h1>${w}</h1><p>Mavi ${S[0]} - ${S[1]} Kırmızı<br>Senin skorun: ${P.k}</p><button onclick="location.reload()">TEKRAR OYNA</button>`}
+function end(){over=true;playing=false;scoped=false;fireDown=false;$('tc').style.display='none';$('jb').style.display='none';const w=S[0]>S[1]?'KAZANDIN! 🏆':S[0]<S[1]?'KAYBETTİN':'BERABERE';$('ov').style.display='flex';$('ov').innerHTML=`<h1>${w}</h1><p>Mavi ${S[0]} - ${S[1]} Kırmızı<br>Senin skorun: ${P.k}</p><button data-replay onclick="ADS.waitForAd(function(){location.reload()})">TEKRAR OYNA</button>`;try{window.ADS&&ADS.matchDone()}catch(e){}}
 function dir(){return[-Math.sin(P.yaw)*Math.cos(P.pitch),Math.sin(P.pitch),-Math.cos(P.yaw)*Math.cos(P.pitch)]}
 function shoot(){if(P.dead||over)return;const o=[P.x,P.y+1.6,P.z];
 if(wp==0){if(cd>0||rel>0)return;if(mag<=0){reload();return}mag--;cd=0;fireT=0;P.inv=0;kick=1;boltT=1;sfxShot();vib(12);const d=dir(),sp=0;d[0]+=(Math.random()-.5)*sp;d[1]+=(Math.random()-.5)*sp;d[2]+=(Math.random()-.5)*sp;
@@ -450,8 +450,8 @@ space:['UZAY MODU',"Düşük yerçekimli arenada 5'e 5 ölüm maçı. Çok daha 
 parkur:['PARKUR MODU',"Silahsız, tek kişilik bir yarış. Bayraktan bayrağa ilerle; meydandaki Hız, Uçma ve Uzun Atlama eşyalarına basarak al. Düşersen son bayrakta doğarsın.",'Kamera tuşu: birinci / üçüncü şahıs'],
 kurt:['KURT ADAM 3v3',"Silahsız 3'e 3 arena. Pençe, takla ve zıplama ile rakip takıma saldır; iki bot takım arkadaşın var. 30 dakikada önce 50 galibiyete ulaşan kazanır.",'R basılı tut: can dolar · Top: düşmanı 2 sn dondurur']};
 function updModes(){const m=kSel?'kurt':pkSel?'parkur':space?'space':night?'night':'day';const mi=MI[m];$('mdt').textContent=mi[0];$('mdd').textContent=mi[1];$('help').textContent=mi[2];$('mdv').textContent=(kSel?'KURT ADAM':pkSel?'PARKUR':space?'UZAY':night?'GECE':'GÜNDÜZ');document.querySelectorAll('#mdp [data-m]').forEach(e=>e.classList.toggle('on',e.dataset.m===m))}
-function openKurt(free){const f=$('pkf');f.onload=()=>f.contentWindow.focus();f.src='kurt.html'+(free?'?free=1':'');f.style.display='block'}
-function openPk(free){const f=$('pkf');f.onload=()=>f.contentWindow.focus();f.src='parkur.html?auto=1'+(free?'&free=1':'');f.style.display='block'}
+var openQ=false;function gateOpen(fn){if(openQ)return;openQ=true;if(window.ADS&&ADS.waitForAd)ADS.waitForAd(function(){openQ=false;fn()});else{openQ=false;fn()}}function openKurt(free){gateOpen(function(){openKurtNow(free)})}function openKurtNow(free){const f=$('pkf');f.onload=()=>f.contentWindow.focus();f.src='kurt.html'+(free?'?free=1':'');f.style.display='block'}
+function openPk(free){gateOpen(function(){openPkNow(free)})}function openPkNow(free){const f=$('pkf');f.onload=()=>f.contentWindow.focus();f.src='parkur.html?auto=1'+(free?'&free=1':'');f.style.display='block'}
 function closePk(){const f=$('pkf');f.style.display='none';f.src='about:blank'}
 window.addEventListener('message',e=>{if(e.data==='pk-close')closePk()});
 function setMode(m){kSel=m==='kurt';pkSel=m==='parkur';if(pkSel||kSel){updModes();return}space=m==='space';if(m==='day')night=false;if(m==='night')night=true;try{localStorage.setItem('space1',space?'1':'0');localStorage.setItem('night1',night?'1':'0')}catch(e){}setNight()}
@@ -582,8 +582,8 @@ chip.onclick=function(){ask=-1;draw();m.style.display='block'};
 m.onclick=function(e){if(e.target.id==='pfx'){m.style.display='none';return}var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i;
 if(S.oa.indexOf(i)>=0){S.av=i;ask=-1}else if(S.c>=A[i][2]){if(ask===i){S.c-=A[i][2];S.oa.push(i);S.av=i;ask=-1}else ask=i}save();var y=m.scrollTop;draw();m.scrollTop=y};
 window.REW=function(x,c,title,who){var old=lv();S.xp+=x;S.c+=c;save();var p=prog();
-card.innerHTML='<h4>'+title+'</h4>'+(who?'<div style="color:#ff7fa8">'+who+'</div>':'')+'<div><span class="x">+'+x+' XP</span><span class="x" style="color:#ffd23f">+'+c+' '+CI+'</span></div><div class="bar"><b style="width:'+p.p+'%"></b></div><div><span>SEVİYE</span> '+p.l+(p.l>old?' <span style="color:#3fd07a">⬆ SEVİYE ATLADIN!</span>':'')+'</div>';
-card.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){card.classList.remove('on')},2200);draw()};
+card.innerHTML='<h4>'+title+'</h4>'+(who?'<div style="color:#ff7fa8">'+who+'</div>':'')+'<div>'+(x?'<span class="x">+'+x+' XP</span>':'')+'<span class="x" style="color:#ffd23f">+'+c+' '+CI+'</span></div>'+(x?'<div class="bar"><b style="width:'+p.p+'%"></b></div><div><span>SEVİYE</span> '+p.l+(p.l>old?' <span style="color:#3fd07a">⬆ SEVİYE ATLADIN!</span>':'')+'</div>':'');
+card.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){card.classList.remove('on')},2200);draw();try{if($('skp').style.display==='flex')rows()}catch(e){}};
 var KP2=[0,150,300,500,800,700,1000,1500];function price(i){return KP2[i]!==undefined?KP2[i]:1500}
 var AP=[0,400,600,900,1200,700],KP2=[0,150,300,500,800,700,1000,1500];
 function cost(g,i){var p=(g?KP2:AP)[i];return p===undefined?1500:p}
@@ -628,4 +628,45 @@ function unlock(){actxInit();if(actx&&actx.state!=='running'){try{var p=actx.res
 addEventListener('pointerdown',function(e){if(menu()&&e.target.closest&&e.target.closest('button'))MSFX()},true);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)unlock()});unlock();
 btn.onclick=function(){on=!on;try{localStorage.setItem('mus1',on?'1':'0')}catch(e){}label()}})();
-</script></body></html>
+</script>
+<style>#adb{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:13px 20px;border:0;border-radius:12px;background:#e8890c;color:#fff;font:900 15px system-ui}#adb:disabled{background:#59607a}</style>
+<script>
+(function(){
+var REWARD=300,EVERY=2,KEY='adm1',DEF='REKLAM İZLE +300';
+var busy=false,last=0,mem=0,granted={},lt=0,btn=document.getElementById('adb');
+function plug(){try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.StartIoAds||null}catch(e){return null}}
+function label(txt,ms){if(!btn)return;btn.textContent=txt;clearTimeout(lt);if(ms)lt=setTimeout(function(){btn.textContent=DEF},ms)}
+function reward(){
+if(busy)return;
+var p=plug();
+if(!p||!p.showRewarded){label('SADECE ANDROID UYGULAMASINDA',2500);return}
+busy=true;btn.disabled=true;label('REKLAM YÜKLENİYOR...');
+p.showRewarded().then(function(r){
+if(r&&r.rewarded===true&&r.id&&!granted[r.id]){granted[r.id]=1;try{window.REW(0,REWARD,'REKLAM ÖDÜLÜ')}catch(e){}label(DEF)}
+else label('REKLAM TAMAMLANMADI, ÖDÜL YOK',2500)
+}).catch(function(){label('REKLAM ŞU AN YOK',2500)}).then(function(){busy=false;btn.disabled=false})
+}
+var pendingAd=null,adTimer=null,AD_WAIT_MS=60000;
+function setReplayWait(on){var b=document.querySelector('#ov button[data-replay]');if(!b)return;if(on){if(!b.dataset.t)b.dataset.t=b.textContent;b.textContent='REKLAM...';b.disabled=true}else{if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=false}}
+function interstitialNow(){
+if(busy)return Promise.resolve();
+var p=plug();
+if(!p||!p.showInterstitial)return Promise.resolve();
+if(pendingAd)return pendingAd;
+pendingAd=Promise.resolve().then(function(){return p.showInterstitial()}).catch(function(){}).then(function(){clearTimeout(adTimer);adTimer=null;pendingAd=null;setReplayWait(false)});
+adTimer=setTimeout(function(){adTimer=null;try{if(p.cancelInterstitial)p.cancelInterstitial().catch(function(){})}catch(e){}},AD_WAIT_MS);
+setReplayWait(true);
+return pendingAd;
+}
+function waitForAd(fn){if(pendingAd)pendingAd.then(fn);else fn()}
+function matchDone(){
+var now=Date.now();if(now-last<3000)return;last=now;
+var n;try{n=(parseInt(localStorage.getItem(KEY),10)||0)+1;localStorage.setItem(KEY,String(n))}catch(e){n=++mem}
+if(n%EVERY!==0)return;
+interstitialNow();
+}
+if(btn)btn.onclick=reward;
+window.ADS={reward:reward,matchDone:matchDone,waitForAd:waitForAd,isPending:function(){return pendingAd!==null}};
+})();
+</script>
+</body></html>

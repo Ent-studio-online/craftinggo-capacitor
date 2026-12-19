@@ -539,7 +539,12 @@ wings.visible=(s==='fly');$('bd').style.display=s==='fly'?'flex':'none';buildBar
 if(s!=='knife')toast(ITEMS[s].name+': '+ITEMS[s].desc)}
 function cycle(){setCur((cur+1)%inv.length)}
 function buildBar(){var h=$('hb');h.innerHTML='';inv.forEach(function(t,i){var d=document.createElement('div');d.className='slot'+(i===cur?' on':'');d.innerHTML=ic(t==='knife'?'knife':t)+(t==='knife'?'Karambit':ITEMS[t].name);d.addEventListener('pointerdown',function(e){e.stopPropagation();setCur(i)});h.appendChild(d)})}
-function win(){sfx.win();finished=true;var t=T-tStart;if(!best||t<best)best=t;save();$('ft').textContent='Süren: '+fmt(t)+'   ·   En iyi: '+fmt(best);$('fin').classList.remove('hide');playing=false}
+function win(){sfx.win();finished=true;var t=T-tStart;if(!best||t<best)best=t;save();$('ft').textContent='Süren: '+fmt(t)+'   ·   En iyi: '+fmt(best);$('fin').classList.remove('hide');playing=false;try{parent!==window&&parent.ADS&&parent.ADS.matchDone()}catch(e){}
+if(finAdPending()){lockFin(true);finAdWait(function(){lockFin(false)})}}
+var finQ=false;
+function finAdPending(){try{return !!(parent!==window&&parent.ADS&&parent.ADS.isPending&&parent.ADS.isPending())}catch(e){return false}}
+function finAdWait(fn){try{if(parent!==window&&parent.ADS&&parent.ADS.waitForAd){parent.ADS.waitForAd(fn);return}}catch(e){}fn()}
+function lockFin(on){['fhome','fkeep'].forEach(function(id){var b=$(id);if(!b)return;if(on){if(!b.dataset.t)b.dataset.t=b.textContent;b.textContent='REKLAM...';b.disabled=true}else{if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=false}})}
 function fmt(t){t=Math.max(0,t);var m=Math.floor(t/60),s=Math.floor(t%60);return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
 function goHome(){curCP=0;tStart=-1;finished=false;save();var p=cps[0];respawnAt(p,0)}
 function toggleCam(){tp=!tp;$('bcam').classList.toggle('on',tp)}
@@ -614,8 +619,8 @@ $('play').onclick=function(){$('ov').classList.remove('show');$('ov').classList.
 function toMenu(){if(window.parent!==window)parent.postMessage('pk-close','*');else location.href='index.html'}
 $('back').onclick=toMenu;$('fmenu').onclick=toMenu;
 tap('bmenu',function(){setPlaying(false);$('play').textContent='DEVAM';$('ov').classList.add('show');$('ov').classList.remove('hide')});
-$('fhome').onclick=function(){$('fin').classList.add('hide');goHome();setPlaying(true)};
-$('fkeep').onclick=function(){$('fin').classList.add('hide');finished=true;setPlaying(true)};
+$('fhome').onclick=function(){if(finQ)return;finQ=true;finAdWait(function(){finQ=false;$('fin').classList.add('hide');goHome();setPlaying(true)})};
+$('fkeep').onclick=function(){if(finQ)return;finQ=true;finAdWait(function(){finQ=false;$('fin').classList.add('hide');finished=true;setPlaying(true)})};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&playing&&!finished){setPlaying(false);$('play').textContent='DEVAM';$('ov').classList.add('show');$('ov').classList.remove('hide')}});
 /* ---------- döngü ---------- */
 var last=performance.now(),hudT=0;
