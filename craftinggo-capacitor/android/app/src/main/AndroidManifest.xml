@@ -8,6 +8,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+                <meta-data
+            android:name="com.startapp.sdk.MIXED_AUDIENCE"
+            android:value="true"/>
+        <meta-data android:name="com.startapp.sdk.APPLICATION_ID" android:value="211280644" />
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
@@ -38,5 +42,6 @@
 
     <!-- Permissions -->
 
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 </manifest>
