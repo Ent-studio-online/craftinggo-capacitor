@@ -37,10 +37,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @CapacitorPlugin(name = "StartIoAds")
 public class StartIoAdsPlugin extends Plugin {
 
-    private static final String APP_ID = "211280644";
+    private static final String APP_ID = "205489527";
 
     // GERCEK REKLAMLAR ACIK. Test reklamlarina donmek icin true yapin (kendi gercek reklaminize tiklamayin!).
-    private static final boolean TEST_ADS = false;
+    private static final boolean TEST_ADS = true;
 
     private static final long LOAD_TIMEOUT_MS = 15000;   // reklam yuklenemezse vazgec
     private static final long WATCHDOG_MS = 180000;      // takilan oturumu serbest birak
