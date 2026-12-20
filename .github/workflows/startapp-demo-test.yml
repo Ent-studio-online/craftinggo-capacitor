@@ -1,0 +1,28 @@
+name: Start.io Demo Java APK
+
+on:
+  push:
+    branches:
+      - demo-test
+    paths:
+      - 'startapp-demo/**'
+      - '.github/workflows/startapp-demo-test.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build app-java debug APK
+        working-directory: startapp-demo
+        run: ./gradlew :app-java:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: startapp-demo-app-java-apk
+          path: startapp-demo/app-java/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
