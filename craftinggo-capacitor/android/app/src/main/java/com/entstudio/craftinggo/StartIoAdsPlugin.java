@@ -1,5 +1,7 @@
 package com.entstudio.craftinggo;
 
+import android.util.Log;
+
 import android.os.Handler;
 import android.os.Looper;
 
@@ -180,7 +182,9 @@ public class StartIoAdsPlugin extends Plugin {
 
             @Override
             public void onFailedToReceiveAd(@Nullable Ad failed) {
-                s.finish(false, "load_failed");
+                String detail = failed == null ? "Ad bilgisi yok" : failed.getErrorMessage();
+                Log.e("StartIoAds", "REKLAM YUKLENEMEDI: " + detail);
+                s.finish(false, "load_failed: " + detail);
             }
         });
     }
@@ -230,7 +234,9 @@ public class StartIoAdsPlugin extends Plugin {
 
             @Override
             public void onFailedToReceiveAd(@Nullable Ad failed) {
-                s.finish(false, "load_failed");
+                String detail = failed == null ? "Ad bilgisi yok" : failed.getErrorMessage();
+                Log.e("StartIoAds", "REKLAM YUKLENEMEDI: " + detail);
+                s.finish(false, "load_failed: " + detail);
             }
         });
     }
