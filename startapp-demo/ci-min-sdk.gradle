@@ -1,0 +1,4 @@
+gradle.projectsEvaluated {
+    def app = rootProject.project(":app-java")
+    app.extensions.getByName("android").defaultConfig.minSdkVersion(23)
+}
