@@ -539,7 +539,7 @@ wings.visible=(s==='fly');$('bd').style.display=s==='fly'?'flex':'none';buildBar
 if(s!=='knife')toast(ITEMS[s].name+': '+ITEMS[s].desc)}
 function cycle(){setCur((cur+1)%inv.length)}
 function buildBar(){var h=$('hb');h.innerHTML='';inv.forEach(function(t,i){var d=document.createElement('div');d.className='slot'+(i===cur?' on':'');d.innerHTML=ic(t==='knife'?'knife':t)+(t==='knife'?'Karambit':ITEMS[t].name);d.addEventListener('pointerdown',function(e){e.stopPropagation();setCur(i)});h.appendChild(d)})}
-function win(){sfx.win();finished=true;var t=T-tStart;if(!best||t<best)best=t;save();$('ft').textContent='Süren: '+fmt(t)+'   ·   En iyi: '+fmt(best);$('fin').classList.remove('hide');playing=false;try{parent!==window&&parent.ADS&&parent.ADS.matchDone()}catch(e){}
+function win(){sfx.win();finished=true;var t=T-tStart;if(!best||t<best)best=t;save();$('ft').textContent='Süren: '+fmt(t)+'   ·   En iyi: '+fmt(best);$('fin').classList.remove('hide');playing=false;try{if(parent!==window&&parent.ADS)parent.ADS.matchDone(function(){parent.ADS.startNextMatch('parkur',window.FREE)})}catch(e){console.error('Could not report completed Parkur match',e)}
 if(finAdPending()){lockFin(true);finAdWait(function(){lockFin(false)})}}
 var finQ=false;
 function finAdPending(){try{return !!(parent!==window&&parent.ADS&&parent.ADS.isPending&&parent.ADS.isPending())}catch(e){return false}}

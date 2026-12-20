@@ -4104,7 +4104,7 @@ auraC.material.opacity=.28*f;auraC.scale.set(p,1,p);auraC.position.set(P.x,vy+1.
 auraR.material.opacity=(1-fr)*.7*f;auraR.scale.setScalar(1+fr*.9);auraR.position.set(P.x,vy+.12,P.z);const f2=(fr+.5)%1;auraR2.visible=true;auraR2.material.color.setHex(col);auraR2.material.opacity=(1-f2)*.7*f;auraR2.scale.setScalar(1+f2*1.6);auraR2.position.set(P.x,vy+.12,P.z)}else{auraC.visible=auraR.visible=auraR2.visible=false}
 if(P.aim&&!(P.dead>0)){held.visible=true;held.position.set(P.x+Math.sin(yaw)*.9,P.y-(P.so||0)+1.5,P.z+Math.cos(yaw)*.9)}else held.visible=false}
 function ui(){$('sc').textContent='Mavi '+sco[0]+' – '+sco[1]+' Kırmızı'}
-function end(){over=true;SFX.end(sco[0],sco[1]);$('ovt').textContent=sco[0]>sco[1]?'Mavi kazandı!':sco[1]>sco[0]?'Kırmızı kazandı!':'Berabere';$('ov').style.display='flex';try{parent!==window&&parent.ADS&&parent.ADS.matchDone()}catch(e){}if(kAdPending()){lockAgain(true);kAdWait(function(){lockAgain(false)})}}
+function end(){over=true;SFX.end(sco[0],sco[1]);$('ovt').textContent=sco[0]>sco[1]?'Mavi kazandı!':sco[1]>sco[0]?'Kırmızı kazandı!':'Berabere';$('ov').style.display='flex';try{if(parent!==window&&parent.ADS)parent.ADS.matchDone(function(){parent.ADS.startNextMatch('kurt',window.FREE)})}catch(e){console.error('Could not report completed Kurt match',e)}if(kAdPending()){lockAgain(true);kAdWait(function(){lockAgain(false)})}}
 var againQ=false;
 function kAdPending(){try{return !!(parent!==window&&parent.ADS&&parent.ADS.isPending&&parent.ADS.isPending())}catch(e){return false}}
 function kAdWait(fn){try{if(parent!==window&&parent.ADS&&parent.ADS.waitForAd){parent.ADS.waitForAd(fn);return}}catch(e){}fn()}
