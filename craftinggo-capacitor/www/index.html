@@ -643,8 +643,8 @@ if(!p||!p.showRewarded){label('SADECE ANDROID UYGULAMASINDA',2500);return}
 busy=true;btn.disabled=true;label('REKLAM YÜKLENİYOR...');
 p.showRewarded().then(function(r){
 if(r&&r.rewarded===true&&r.id&&!granted[r.id]){granted[r.id]=1;try{window.REW(0,REWARD,'REKLAM ÖDÜLÜ')}catch(e){}label(DEF)}
-else label('REKLAM TAMAMLANMADI, ÖDÜL YOK',2500)
-}).catch(function(){label('REKLAM ŞU AN YOK',2500)}).then(function(){busy=false;btn.disabled=false})
+else label('REKLAM SONUCU: '+JSON.stringify(r),6000)
+}).catch(function(e){label('REKLAM HATASI: '+(e&&e.message?e.message:String(e)),6000)}).then(function(){busy=false;btn.disabled=false})
 }
 var pendingAd=null,adTimer=null,AD_WAIT_MS=60000;
 function setReplayWait(on){var b=document.querySelector('#ov button[data-replay]');if(!b)return;if(on){if(!b.dataset.t)b.dataset.t=b.textContent;b.textContent='REKLAM...';b.disabled=true}else{if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=false}}
@@ -653,7 +653,7 @@ if(busy)return Promise.resolve();
 var p=plug();
 if(!p||!p.showInterstitial)return Promise.resolve();
 if(pendingAd)return pendingAd;
-pendingAd=Promise.resolve().then(function(){return p.showInterstitial()}).catch(function(){}).then(function(){clearTimeout(adTimer);adTimer=null;pendingAd=null;setReplayWait(false)});
+pendingAd=Promise.resolve().then(function(){return p.showInterstitial()}).catch(function(e){label('GEÇİŞ REKLAMI HATASI: '+(e&&e.message?e.message:String(e)),6000)}).then(function(){clearTimeout(adTimer);adTimer=null;pendingAd=null;setReplayWait(false)});
 adTimer=setTimeout(function(){adTimer=null;try{if(p.cancelInterstitial)p.cancelInterstitial().catch(function(){})}catch(e){}},AD_WAIT_MS);
 setReplayWait(true);
 return pendingAd;
