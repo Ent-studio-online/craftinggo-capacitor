@@ -33,6 +33,7 @@ import com.startapp.sdk.adsbase.adlisteners.AdDisplayListener;
 import com.startapp.sdk.adsbase.adlisteners.AdEventListener;
 import com.startapp.sdk.adsbase.model.AdPreferences;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -202,6 +203,7 @@ public class MainActivity extends AppCompatActivity {
 
     @SuppressWarnings("SameParameterValue")
     private void loadAdView(@NonNull BannerFormat format, @Nullable String adTag, @NonNull ViewGroup.LayoutParams layoutParams, @NonNull MutableLiveData<Pair<View, AdState>> liveData) {
+        boolean logBannerResult = format == BannerFormat.BANNER;
         AdPreferences adPreferences = new AdPreferences();
 
         if (adTag != null) {
@@ -217,11 +219,18 @@ public class MainActivity extends AppCompatActivity {
                             @Override
                             public void onReceiveAd(View banner) {
                                 Log.v(LOG_TAG, "loadAdView: onReceiveAd");
+                                if (logBannerResult) {
+                                    showLoadResult("Banner", null);
+                                }
                             }
 
                             @Override
                             public void onFailedToReceiveAd(View banner) {
-                                Log.v(LOG_TAG, "loadAdView: onFailedToReceiveAd");
+                                if (logBannerResult) {
+                                    String details = "code=unavailable, message=BannerListener supplied no error details";
+                                    Log.e(LOG_TAG, "loadAdView: onFailedToReceiveAd: " + details);
+                                    showLoadResult("Banner", details);
+                                }
                             }
 
                             @Override
@@ -239,7 +248,11 @@ public class MainActivity extends AppCompatActivity {
 
                         liveData.setValue(new Pair<>(adView, AdState.IDLE));
                     } else {
-                        Log.e(LOG_TAG, "loadAdView: error: " + error);
+                        if (logBannerResult) {
+                            String details = "code=unavailable, message=" + (error != null ? error : "No error details");
+                            Log.e(LOG_TAG, "loadAdView: error: " + details);
+                            showLoadResult("Banner", details);
+                        }
 
                         liveData.setValue(null);
                     }
@@ -366,13 +379,16 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onReceiveAd(@NonNull Ad ad) {
                 Log.v(LOG_TAG, "loadInterstitial: onReceiveAd");
+                showLoadResult("Interstitial", null);
 
                 interstitialLiveData.setValue(new Pair<>(interstitialAd, AdState.IDLE));
             }
 
             @Override
             public void onFailedToReceiveAd(@Nullable Ad ad) {
-                Log.v(LOG_TAG, "loadInterstitial: onFailedToReceiveAd: " + (ad != null ? ad.getErrorMessage() : null));
+                String details = getAdErrorDetails(ad);
+                Log.e(LOG_TAG, "loadInterstitial: onFailedToReceiveAd: " + details);
+                showLoadResult("Interstitial", details);
 
                 interstitialLiveData.setValue(null);
             }
@@ -422,13 +438,16 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onReceiveAd(@NonNull Ad ad) {
                 Log.v(LOG_TAG, "loadRewarded: onReceiveAd");
+                showLoadResult("Rewarded", null);
 
                 rewardedLiveData.setValue(new Pair<>(rewardedAd, AdState.IDLE));
             }
 
             @Override
             public void onFailedToReceiveAd(@Nullable Ad ad) {
-                Log.v(LOG_TAG, "loadRewarded: onFailedToReceiveAd: " + (ad != null ? ad.getErrorMessage() : null));
+                String details = getAdErrorDetails(ad);
+                Log.e(LOG_TAG, "loadRewarded: onFailedToReceiveAd: " + details);
+                showLoadResult("Rewarded", details);
 
                 rewardedLiveData.setValue(null);
             }
@@ -468,4 +487,33 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // endregion
+
+    private String getAdErrorDetails(@Nullable Ad ad) {
+        String code = "unavailable";
+        String message = ad == null || ad.getErrorMessage() == null
+                ? "No error details from SDK"
+                : ad.getErrorMessage();
+
+        if (ad != null) {
+            try {
+                Object value = ad.getClass().getMethod("getErrorCode").invoke(ad);
+                if (value != null) {
+                    code = String.valueOf(value);
+                }
+            } catch (NoSuchMethodException ignored) {
+                // This SDK callback may only expose an error message.
+            } catch (IllegalAccessException | InvocationTargetException error) {
+                Log.e(LOG_TAG, "Could not read ad error code", error);
+            }
+        }
+
+        return "code=" + code + ", message=" + message;
+    }
+
+    private void showLoadResult(String format, @Nullable String errorDetails) {
+        String result = errorDetails == null
+                ? format + " loaded successfully"
+                : format + " load failed: " + errorDetails;
+        Toast.makeText(this, result, Toast.LENGTH_LONG).show();
+    }
 }
