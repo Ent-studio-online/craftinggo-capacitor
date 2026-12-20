@@ -257,21 +257,23 @@ public class StartAdsPlugin extends Plugin {
         final String id = UUID.randomUUID().toString();
         final AtomicBoolean finished = new AtomicBoolean(false);
         final boolean rewarded;
-        final Runnable timeout = () -> {
-            Log.e(TAG, "AD_LOAD_FAILED type=" + adType(rewarded) + " result=load_failed reason=timeout");
-            showStatus(activity, "load_failed");
-            finish("load_failed", false);
-        };
-        final Runnable showTimeout = () -> {
-            Log.e(TAG, "AD_SHOW_FAILED type=" + adType(rewarded) + " result=timeout");
-            showStatus(activity, "not_displayed");
-            finish("not_displayed", false);
-        };
+        final Runnable timeout;
+        final Runnable showTimeout;
 
         Session(Activity activity, PluginCall call, boolean rewarded) {
             this.activity = activity;
             this.call = call;
             this.rewarded = rewarded;
+            timeout = () -> {
+                Log.e(TAG, "AD_LOAD_FAILED type=" + adType(rewarded) + " result=load_failed reason=timeout");
+                showStatus(activity, "load_failed");
+                finish("load_failed", false);
+            };
+            showTimeout = () -> {
+                Log.e(TAG, "AD_SHOW_FAILED type=" + adType(rewarded) + " result=timeout");
+                showStatus(activity, "not_displayed");
+                finish("not_displayed", false);
+            };
             main.postDelayed(timeout, LOAD_TIMEOUT_MS);
         }
 
