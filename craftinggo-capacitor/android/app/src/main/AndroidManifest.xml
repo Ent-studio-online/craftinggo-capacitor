@@ -12,14 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <meta-data
-            android:name="com.startapp.sdk.MIXED_AUDIENCE"
-            android:value="true" />
-
-        <meta-data
-            android:name="com.startapp.sdk.APPLICATION_ID"
-            android:value="205489527" />
-
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
